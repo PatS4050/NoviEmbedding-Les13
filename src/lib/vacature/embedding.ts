@@ -1,8 +1,10 @@
 // Les 13: hier komt alles rond embeddings op één plek.
 
 // TODO: kies een embeddingmodel, bijvoorbeeld openai.embeddingModel('text-embedding-3-small')
+// DONE
 import {openai} from "@ai-sdk/openai";
-import {Vacature} from "../../../../ai-dev-chatbot-docent-les-13/src/lib/vacature/schema";
+// import {Vacature} from "../../../../ai-dev-chatbot-docent-les-13/src/lib/vacature/schema";
+import type { Vacature } from '@/lib/vacature/schema';
 import {embed} from "ai";
 
 export const EMBEDDING_MODEL = openai.embeddingModel('text-embedding-3-small')
