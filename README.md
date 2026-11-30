@@ -44,9 +44,20 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord de volgende vragen voordat je verdergaat:**
 >
 > 1. Welke van je tools hebben goedkeuring nodig, en welke niet? Waarom?
+
+SlaVacatureOp heeft goedkeuring nodig en wordt opgeslagen in de database, AnalyseerVacature niet aangezien je die nog niet opslaat in de database.
+
 > 2. Waarom voer je de controles uit Les 11 opnieuw uit in `execute`, terwijl de gebruiker het opslaan al goedkeurt?
+
+Je controleert dan het antwoord van het AI model
+
 > 3. Welke states doorloopt het tool-part van je opslaantool als de gebruiker op "Opslaan" klikt? En als hij weigert?
+
+(Niet) Opslaan: approval-requested, approval-responded
+
 > 4. Waarom regel je met `prepareStep` dat er na de analyse om goedkeuring wordt gevraagd, en zet je dat niet alleen in je instructies?
+
+Dan zijn de aanvragen voor de tools hardcode gereld, met enkel een descriptie is dat niet en kan er afgeweken worden.
 
 ### 2. Maak embeddings en sla ze op
 
