@@ -87,8 +87,17 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Wat is een embedding, in je eigen woorden? Waarom liggen teksten met een vergelijkbare betekenis dicht bij elkaar?
+
+Een embedding is een vector die aan een invoer wordt berekent om zo bij vergelijkingen van invoer de verschillende invoeren te kunnen sorteren op gelijkvormigheid
+
 > 2. Welke velden neem je op in de tekst die je embedt, en waarom? Wat zou er veranderen als je de hele oorspronkelijke tekst zou embedden?
+
+Functietitel, niveau en vaardigheden. Met je selectie zorg je voor bredere of minder brede categorieën waarop in totaal gefilterd wordt. Het heeft geen zin om je selectie zo smal te maken dat elke vacature zijn eigen categorie word. Het heeft daarom geen zin om degehele tekst als embedding mee te geven.
+
 > 3. Waarom gebruik je voor de bestaande rijen `embedMany()` en niet voor elke rij apart `embed()`?
+
+Met embedmaby kun je meerdere rijen/invoeren tegelijk voorzien van hun eigen vector. Dat is efficiënter dan per rij
+
 
 ### 3. Zoek op betekenis
 
