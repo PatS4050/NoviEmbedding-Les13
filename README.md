@@ -44,9 +44,20 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord de volgende vragen voordat je verdergaat:**
 >
 > 1. Welke van je tools hebben goedkeuring nodig, en welke niet? Waarom?
+
+SlaVacatureOp heeft goedkeuring nodig en wordt opgeslagen in de database, AnalyseerVacature niet aangezien je die nog niet opslaat in de database.
+
 > 2. Waarom voer je de controles uit Les 11 opnieuw uit in `execute`, terwijl de gebruiker het opslaan al goedkeurt?
+
+Je controleert dan het antwoord van het AI model
+
 > 3. Welke states doorloopt het tool-part van je opslaantool als de gebruiker op "Opslaan" klikt? En als hij weigert?
+
+(Niet) Opslaan: approval-requested, approval-responded
+
 > 4. Waarom regel je met `prepareStep` dat er na de analyse om goedkeuring wordt gevraagd, en zet je dat niet alleen in je instructies?
+
+Dan zijn de aanvragen voor de tools hardcode gereld, met enkel een descriptie is dat niet en kan er afgeweken worden.
 
 ### 2. Maak embeddings en sla ze op
 
@@ -76,8 +87,17 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Wat is een embedding, in je eigen woorden? Waarom liggen teksten met een vergelijkbare betekenis dicht bij elkaar?
+
+Een embedding is een vector die aan een invoer wordt berekent om zo bij vergelijkingen van invoer de verschillende invoeren te kunnen sorteren op gelijkvormigheid
+
 > 2. Welke velden neem je op in de tekst die je embedt, en waarom? Wat zou er veranderen als je de hele oorspronkelijke tekst zou embedden?
+
+Functietitel, niveau en vaardigheden. Met je selectie zorg je voor bredere of minder brede categorieën waarop in totaal gefilterd wordt. Het heeft geen zin om je selectie zo smal te maken dat elke vacature zijn eigen categorie word. Het heeft daarom geen zin om degehele tekst als embedding mee te geven.
+
 > 3. Waarom gebruik je voor de bestaande rijen `embedMany()` en niet voor elke rij apart `embed()`?
+
+Met embedmany kun je meerdere rijen/invoeren tegelijk voorzien van hun eigen vector. Dat is efficiënter dan per rij
+
 
 ### 3. Zoek op betekenis
 
@@ -103,8 +123,16 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Welke drempelwaarde heb je gekozen, en hoe ben je daarop gekomen?
+
+ik heb verschillende opdrachten laten uitvoeren, met verschillende thressholds . waarbij er geen overeenkomst was met een vacature of slechts 1 , of iets in de buurt. Bij te ruim gaf ze ook een te ruime aantal vacatures. which is good
+
 > 2. Waarom kun je voor zoeken op betekenis niet gewoon `.from('vacatures').select()` gebruiken, maar heb je een SQL-functie nodig?
+
+om de emdedded vector te kunnen gebruiken
+
 > 3. Wanneer is zoeken op woorden, zoals met `ILIKE`, juist beter dan zoeken op betekenis? Geef een voorbeeld uit je eigen applicatie.
+
+Als mensen specifiek precies willen zoeken op de letterlijke functie is like beter
 
 ### 4. Zoeken als tool en vergelijkbare items
 
@@ -122,8 +150,16 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Hoe heb je de description van je zoektool geschreven, zodat het model hem niet verwart met de tool uit Les 12 die een externe API aanroept?
+
+zoekVergelijkbareVacature zoekt binnen supabase ipv adzuna en gebruikt het IS van de vacature
+
 > 2. Waarom heb je voor vergelijkbare resultaten geen nieuwe embedding nodig?
+
+Met de vacature ID kan ik de bestaande embedding ophalen
+
 > 3. Voor welke vorm heb je gekozen voor vergelijkbare resultaten, en waarom past die bij jouw applicatie?
+
+Bij elke vacature opgehaalde vacature kun je meteen en vergelijk maken in dezelfde kaart. Dat is logischer dan naar bijv een aparte pagina gaan
 
 ### 5. Test je applicatie en ontdek de valkuilen
 
@@ -146,8 +182,17 @@ Combineer zoeken op woorden en zoeken op betekenis in één functie. Zoek uit ho
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Wat gaf je applicatie terug bij de zoekvraag waarvoor niets relevants bestond? Wat zegt dat over je drempelwaarde?
+
+Drempelwaarde threshold mag hoger
+
 > 2. Stel dat je later overstapt op een ander embeddingmodel. Wat moet je dan doen met de embeddings die al in je database staan, en waarom?
+
+Allen vernieuwen, er komen ander vectoren uit
+
+
 > 3. De tekst die je embedt, gaat naar OpenAI. Welke gegevens uit je applicatie zou je daarom niet zomaar embedden?
+
+Secret keys en andere persoonlijke data
 
 ### Inleveren
 

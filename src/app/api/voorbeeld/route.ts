@@ -1,14 +1,22 @@
 import {cosineSimilarity, embed, embedMany} from "ai";
 import {EMBEDDING_MODEL} from "@/lib/vacature/embedding";
 
-const ZOEKVRAAG = 'Frontend developer met React'
+// const ZOEKVRAAG = 'Boswachter op het strand'
+const ZOEKVRAAG = 'Boswachter op het strand met react als developer'
+// const ZOEKVRAAG = 'Kok voor gaarkeuken'
+
 const TEKSTEN = [
     'Wij zoeken een React-ontwikkelaar',
     'Frontend engineer met ervaring in TypeScript',
     'De frontend van de website ligt eruit',
     'Looking for a junior React developer',
     'Backend developer met Java en Spring',
-    'Recept voor pasta met tomatensaus',]
+    'Recept voor pasta met tomatensaus',
+    'strandjutter in het bos',
+    'vogelwachter in de naarderplas',
+    'boswachter op het strand',
+    'bos developer reactie'
+]
 
 export async function GET() {
     const { embedding } = await embed({

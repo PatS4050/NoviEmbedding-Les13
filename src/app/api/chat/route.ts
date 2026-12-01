@@ -23,7 +23,9 @@ Gebruik zoekVacatures als de gebruiker naar openstaande vacatures vraagt, en ver
 Gebruik analyseerVacature elke keer als de gebruiker een vacaturetekst plakt, ook als een eerdere analyse in het gesprek is mislukt.
 Roep direct na een geslaagde analyseerVacature slaVacatureOp aan met de geanalyseerde vacature, zodat de gebruiker het opslaan kan goedkeuren. Als slaVacatureOp niet wordt goedgekeurd, probeer die tool dan niet opnieuw.
 Als een tool een fout geeft, leg dat kort uit zonder technische details.
-Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekVacatures, analyseerVacature of slaVacatureOp gebruikt, de resultaten verschijnen al als kaartjes in de chat. Na het opslaan of weigeren schrijf je hooguit één korte zin, zonder de gegevens van de vacature te herhalen. Noem ook bij de andere tools geen titels, links of opsommingen van vacatures, maar geef hooguit een korte samenvatting of stel een vervolgvraag.`
+Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekVacatures, analyseerVacature of slaVacatureOp gebruikt, de resultaten verschijnen al als kaartjes in de chat. Na het opslaan of weigeren schrijf je hooguit één korte zin, zonder de gegevens van de vacature te herhalen. Noem ook bij de andere tools geen titels, links of opsommingen van vacatures, maar geef hooguit een korte samenvatting of stel een vervolgvraag.
+Gebruik zoekOpgeslagenVacatures als de gebruiker zoekt in eerder opgeslagen vacatures. Gebruik daarbij de zoekvraag, de functietitel en eventueel het niveau als filter. Gebruik deze tool niet voor actuele vacatures.
+Gebruik zoekVergelijkbareVacatures als de gebruiker vergelijkbare vacatures wil zien bij een specifieke opgeslagen vacature. Gebruik hiervoor het vacatureId van die vacature. Gebruik deze tool niet voor een nieuwe zoekvraag. De tool gebruikt de bestaande embedding uit Supabase.`
   const TEMPERATURE = 0.7
   const MAX_OUTPUT_TOKENS = 500
   // Les 12: maximaal aantal stappen per vraag, zodat het model niet eindeloos tools blijft aanroepen
@@ -65,11 +67,16 @@ Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekV
 
         // In alle andere stappen is slaVacatureOp niet beschikbaar
         // TODO (Les 13): voeg zoekOpgeslagenVacatures toe aan activeTools als je die tool hebt gemaakt
-        return { activeTools: ['zoekVacatures', 'analyseerVacature'] };
+        return { activeTools: ['zoekVacatures', 'analyseerVacature', 'zoekOpgeslagenVacatures', 'zoekVergelijkbareVacatures'] };
       },
       // Les 12: stop na maximaal MAX_STAPPEN stappen, of meteen nadat zoekVacatures is uitgevoerd.
       // Zo schrijft het model na de zoekresultaten geen tekst meer en staan alleen de kaartjes in de chat.
-      stopWhen: [isStepCount(MAX_STAPPEN), hasToolCall('zoekVacatures')],
+      stopWhen: [
+          isStepCount(MAX_STAPPEN),
+          hasToolCall('zoekVacatures'),
+          hasToolCall('zoekOpgeslagenVacatures'),
+          hasToolCall('zoekVergelijkbareVacatures')
+      ],
       onEnd: ({usage}) => {
         console.log("Input: ", usage.inputTokens)
         console.log("Output: ", usage.outputTokens)
