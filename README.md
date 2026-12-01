@@ -182,8 +182,17 @@ Combineer zoeken op woorden en zoeken op betekenis in één functie. Zoek uit ho
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Wat gaf je applicatie terug bij de zoekvraag waarvoor niets relevants bestond? Wat zegt dat over je drempelwaarde?
+
+Drempelwaarde threshold mag hoger
+
 > 2. Stel dat je later overstapt op een ander embeddingmodel. Wat moet je dan doen met de embeddings die al in je database staan, en waarom?
+
+Allen vernieuwen, er komen ander vectoren uit
+
+
 > 3. De tekst die je embedt, gaat naar OpenAI. Welke gegevens uit je applicatie zou je daarom niet zomaar embedden?
+
+Secret keys en andere persoonlijke data
 
 ### Inleveren
 
