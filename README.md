@@ -150,8 +150,16 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Hoe heb je de description van je zoektool geschreven, zodat het model hem niet verwart met de tool uit Les 12 die een externe API aanroept?
+
+zoekVergelijkbareVacature zoekt binnen supabase ipv adzuna en gebruikt het IS van de vacature
+
 > 2. Waarom heb je voor vergelijkbare resultaten geen nieuwe embedding nodig?
+
+Met de vacature ID kan ik de bestaande embedding ophalen
+
 > 3. Voor welke vorm heb je gekozen voor vergelijkbare resultaten, en waarom past die bij jouw applicatie?
+
+Bij elke vacature opgehaalde vacature kun je meteen en vergelijk maken in dezelfde kaart. Dat is logischer dan naar bijv een aparte pagina gaan
 
 ### 5. Test je applicatie en ontdek de valkuilen
 

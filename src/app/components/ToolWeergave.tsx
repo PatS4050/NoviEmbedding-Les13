@@ -7,12 +7,17 @@ import GoedkeuringKaart from '@/app/components/GoedkeuringKaart';
 // DONE
 import VacatureKaart from '@/app/components/VacatureKaart';
 import VacatureLijst from '@/app/components/VacatureLijst';
-import OpgeslagenResultaten from '@/app/components/OpgeslagenResultaten';
+// import OpgeslagenResultaten from '@/app/components/OpgeslagenResultaten';
+import OpgeslagenResultaten, {
+    type OpgeslagenResultaat,
+} from '@/app/components/OpgeslagenResultaten';
+import VergelijkbareLijst from '@/app/components/VergelijkbareLijst';
 
 type ToolWeergaveProps = {
     part: ChatMessagePart;
     // Les 13: nodig om het opslaan goed te keuren of te weigeren
     addToolApprovalResponse: ChatAddToolApproveResponseFunction;
+    onVergelijkbareZoeken: (vacature: OpgeslagenResultaat) => void;
 };
 
 function Bezig({ tekst }: { tekst: string }) {
@@ -23,7 +28,7 @@ function Fout({ tekst }: { tekst: string }) {
     return <p className="rounded-lg border border-red-200 bg-red-50 p-2 text-sm text-red-700">{tekst}</p>;
 }
 
-export default function ToolWeergave({ part, addToolApprovalResponse }: ToolWeergaveProps) {
+export default function ToolWeergave({ part, addToolApprovalResponse,     onVergelijkbareZoeken,}: ToolWeergaveProps) {
     switch (part.type) {
         case 'tool-zoekVacatures':
             if (part.state === 'output-available') return <VacatureLijst vacatures={part.output} />;
@@ -63,12 +68,24 @@ export default function ToolWeergave({ part, addToolApprovalResponse }: ToolWeer
 
         case 'tool-zoekOpgeslagenVacatures':
             if (part.state === 'output-available') {
-                return <OpgeslagenResultaten resultaten={part.output} />;
+                return <OpgeslagenResultaten
+                    resultaten={part.output}
+                    onVergelijkbareZoeken={onVergelijkbareZoeken}
+                />;
             }
             if (part.state === 'output-error') {
                 return <Fout tekst="Het zoeken in opgeslagen vacatures is mislukt." />;
             }
             return <Bezig tekst="Zoeken in opgeslagen vacatures..." />;
+
+        case 'tool-zoekVergelijkbareVacatures':
+            if (part.state === 'output-available') {
+                return <VergelijkbareLijst vacatures={part.output} />;
+            }
+            if (part.state === 'output-error') {
+                return <Fout tekst="Het ophalen van vergelijkbare vacatures is mislukt." />;
+            }
+            return <Bezig tekst="Vergelijkbare vacatures zoeken..." />;
 
         default:
             return null;

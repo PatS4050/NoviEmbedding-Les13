@@ -61,3 +61,21 @@ export async function zoekOpBetekenis(
 // TODO (Les 13): maak een functie die je opgeslagen vacatures ophaalt voor de pagina /opgeslagen
 
 // TODO (Les 13): maak een functie die met supabase.rpc() de vergelijkbare vacatures bij een vacature-id ophaalt
+// DONE
+export async function zoekVergelijkbareVacatures( vacatureId: string ) {
+    const supabase = createSupabaseServerClient();
+    const { data, error } = await supabase.rpc(
+        'match_vergelijkbare_vacatures',
+        {
+            vacature_id: vacatureId,
+            match_threshold: 0.4,
+            match_count: 5,
+        }
+    );
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}

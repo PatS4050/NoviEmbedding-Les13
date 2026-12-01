@@ -7,7 +7,14 @@ export type OpgeslagenResultaat = {
     similarity: number;
 };
 
-export default function OpgeslagenResultaten({ resultaten }: { resultaten: OpgeslagenResultaat[] }) {
+// export default function OpgeslagenResultaten({ resultaten }: { resultaten: OpgeslagenResultaat[] }) {
+export default function OpgeslagenResultaten({
+                                                 resultaten,
+                                                 onVergelijkbareZoeken,
+                                             }: {
+    resultaten: OpgeslagenResultaat[];
+    onVergelijkbareZoeken: (vacature: OpgeslagenResultaat) => void;
+}) {
     if (resultaten.length === 0) {
         return <p className="text-sm text-gray-500">Geen opgeslagen vacatures gevonden die hierop lijken.</p>;
     }
@@ -21,6 +28,13 @@ export default function OpgeslagenResultaten({ resultaten }: { resultaten: Opges
                         <p className="text-gray-600">
                             {resultaat.bedrijf ?? 'Onbekend bedrijf'} · {resultaat.niveau}
                         </p>
+                        <button
+                            type="button"
+                            onClick={() => onVergelijkbareZoeken(resultaat)}
+                            className="mt-2 text-xs font-semibold text-blue-700 underline"
+                        >
+                            Toon vergelijkbare vacatures
+                        </button>
                     </div>
                     <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700">
                         {Math.round(resultaat.similarity * 100)}% match

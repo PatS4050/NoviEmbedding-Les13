@@ -72,7 +72,16 @@ export default function Chat ({ id, initialMessages }: ChatProps) {
                                 if (part.type.startsWith('tool-')) {
                                     return (
                                         <div key={index} className="my-2 whitespace-normal">
-                                            <ToolWeergave part={part} addToolApprovalResponse={addToolApprovalResponse} />
+                                            {/*<ToolWeergave part={part} addToolApprovalResponse={addToolApprovalResponse} />*/}
+                                            <ToolWeergave
+                                                part={part}
+                                                addToolApprovalResponse={addToolApprovalResponse}
+                                                onVergelijkbareZoeken={(vacature) => {
+                                                    sendMessage({
+                                                        text: `Zoek vergelijkbare vacatures voor deze opgeslagen vacature. Gebruik exact dit vacatureId: ${vacature.id}. Functietitel: ${vacature.functietitel}.`,
+                                                    });
+                                                }}
+                                            />
                                         </div>
                                     );
                                 }
