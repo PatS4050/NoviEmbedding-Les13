@@ -33,6 +33,30 @@ export async function saveVacature(vacature: Vacature, tekst: string) {
 
 // TODO (Les 13): maak een functie zoekOpBetekenis(zoekvraag, niveau) die een embedding maakt van de zoekvraag
 //                en met supabase.rpc() je SQL-functie aanroept, met een drempelwaarde en een maximum
+// DONE
+export async function zoekOpBetekenis(
+    zoekvraag: string,
+    functie: string | null = null,
+    niveau: string | null = null
+) {
+    const supabase = createSupabaseServerClient();
+
+    const zoekEmbedding = await maakEmbedding(zoekvraag);
+
+    const { data, error } = await supabase.rpc('match_vacatures', {
+        query_embedding: JSON.stringify(zoekEmbedding),
+        functie_filter: functie,
+        niveau_filter: niveau,
+        match_threshold: 0.4,
+        match_count: 8,
+    });
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
 
 // TODO (Les 13): maak een functie die je opgeslagen vacatures ophaalt voor de pagina /opgeslagen
 

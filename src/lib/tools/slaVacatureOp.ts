@@ -34,3 +34,4 @@ export const slaVacatureOp = tool({
         return { opgeslagen: true, functietitel: vacature.functietitel };
     },
 });
+

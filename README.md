@@ -96,7 +96,7 @@ Functietitel, niveau en vaardigheden. Met je selectie zorg je voor bredere of mi
 
 > 3. Waarom gebruik je voor de bestaande rijen `embedMany()` en niet voor elke rij apart `embed()`?
 
-Met embedmaby kun je meerdere rijen/invoeren tegelijk voorzien van hun eigen vector. Dat is efficiënter dan per rij
+Met embedmany kun je meerdere rijen/invoeren tegelijk voorzien van hun eigen vector. Dat is efficiënter dan per rij
 
 
 ### 3. Zoek op betekenis
