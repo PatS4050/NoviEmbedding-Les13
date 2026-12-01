@@ -123,8 +123,16 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 > **Beantwoord daarna de volgende vragen:**
 >
 > 1. Welke drempelwaarde heb je gekozen, en hoe ben je daarop gekomen?
+
+ik heb verschillende opdrachten laten uitvoeren, met verschillende thressholds . waarbij er geen overeenkomst was met een vacature of slechts 1 , of iets in de buurt. Bij te ruim gaf ze ook een te ruime aantal vacatures. which is good
+
 > 2. Waarom kun je voor zoeken op betekenis niet gewoon `.from('vacatures').select()` gebruiken, maar heb je een SQL-functie nodig?
+
+om de emdedded vector te kunnen gebruiken
+
 > 3. Wanneer is zoeken op woorden, zoals met `ILIKE`, juist beter dan zoeken op betekenis? Geef een voorbeeld uit je eigen applicatie.
+
+Als mensen specifiek precies willen zoeken op de letterlijke functie is like beter
 
 ### 4. Zoeken als tool en vergelijkbare items
 
